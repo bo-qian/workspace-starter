@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>工作空间 · 使用指南</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#172f3c;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}header{background:#112b3b;color:#f3f8fa;padding:32px 0 75px}main,.wrap{width:min(936px,90%);margin:auto}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.13em;font:600 13px monospace;color:#abd6cf}.mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px}.mark i{height:9px;background:#7fd1bd;border-radius:2px}.mark i:last-child{background:#f7c286}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:32px 0 12px;letter-spacing:.02em}header p{color:#c2d4dd;margin:0;max-width:42em}main{margin-top:-40px}section{background:white;border:1px solid #d6e0e3;border-radius:14px;padding:clamp(16px,4vw,32px);margin-bottom:18px}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0 0 5px}p{margin:6px 0;color:#395460}code{font-size:.92em;color:#13483e;overflow-wrap:anywhere}.step{display:inline-block;margin-right:12px;font:600 15px monospace;color:#137263}textarea{display:block;margin:16px 0 12px;width:100%;min-height:130px;resize:vertical;font:inherit;line-height:1.65;padding:14px;background:#f1f8f6;color:#153e35;border-radius:8px;border:1px solid #b8d8cd}button{border:none;border-radius:7px;background:#126452;color:white;padding:10px 18px;cursor:pointer;font:600 15px system-ui}button:hover{background:#0b4c40}#result{margin-left:10px;color:#126452;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px}.grid article{border-top:1px solid #dde8e6;padding-top:14px}a{color:#116858;text-underline-offset:3px}footer{padding:0 6px 32px;color:#4c646f;font-size:14px}summary{font-weight:600;cursor:pointer}details{padding:12px 0;border-top:1px solid #e2e8e8}details:last-child{padding-bottom:0}@media(max-width:640px){.grid{grid-template-columns:1fr}textarea{min-height:220px}}
+</style>
+<header><div class="wrap">
+<div class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span>WORKSPACE &nbsp; / &nbsp; 1.0.1</div>
+<h1>从第一件工作开始</h1>
+<p>把一件正在做的事交给工作空间。它的目标、进度和下一步都保存在本地文件里，换一个会话也能接着做。</p>
+</div></header>
+<main>
+<section>
+<h2><span class="step">01</span>打开根目录，发出第一条指令</h2>
+<p>用 Codex 或可读写本地文件的助手打开同时包含 <code>00_HOME.md</code> 和 <code>AGENTS.md</code> 的文件夹。将下面的文字发到新会话。</p>
+<textarea id="prompt" readonly aria-label="首次初始化指令">__PROMPT__</textarea>
+<button id="copy">复制指令</button><span id="result" role="status"></span>
+</section>
+<section><h2><span class="step">02</span>用四个入口安排日常工作</h2>
+<div class="grid">
+<article><h3>有明确的交付物</h3><code>01_Projects</code><p>例如一篇论文。记下完成标准，把底稿、实验和交付放在同一项目。</p></article>
+<article><h3>有持续的职责</h3><code>02_Areas</code><p>例如例行组会。日常事务在这里维护，有独立交付时再关联项目。</p></article>
+<article><h3>会反复用到的资料</h3><code>03_Resources</code><p>保存书籍、文献和公共模板。写作时先把模板复制到任务目录。</p></article>
+<article><h3>暂时没想好放在哪里</h3><code>99_Inbox</code><p>先放入非敏感材料，再请助手给出归类建议。退出日常使用的工作归入 <code>90_Archive</code>。</p></article>
+</div></section>
+<section><h2><span class="step">03</span>下一次如何接着做</h2>
+<p>可以直接说「请读根协议和当前重点，核对上次的交付，接着下一步继续」。人工查看时先打开 <a href="../../00_HOME.md">首页</a> 和 <a href="../../.dashboard/NOW.md">当前重点</a>。</p>
+<details><summary>如何使用日志与周报？</summary><p>完成实质工作后，助手按协议更新事实并写入 <code>.ai/journal/events</code>。在下次工作时根据记录补汇总，也可以主动要求生成。安装包不启动常驻程序。</p></details>
+<details><summary>如何使用论文、汇报和绘图模板？</summary><p>请助手先读 <a href="../Templates/AGENTS.md">模板入口</a>，在具体工程内创建副本。编译需要自己的 TeX 环境，绘图示例需要 Matplotlib。</p></details>
+<details><summary>如何备份或分享？</summary><p>个人备份要保留点号目录。<code>98_Restricted</code> 的访问约定不能替代加密。给朋友只发送原始安装包，避免带出已写入的记忆和资料。</p></details>
+</section>
+<footer>离线指南　·　<a href="MANUAL.md">完整操作说明</a>　·　<a href="../../.ai/system/scripts/README.md">可选本地命令</a></footer>
+</main>
+<script>
+document.getElementById('copy').onclick=async()=>{
+ const input=document.getElementById('prompt'),result=document.getElementById('result');
+ input.focus();input.select();
+ try {await navigator.clipboard.writeText(input.value);result.textContent='已复制，可以粘贴到新会话。'}
+ catch {result.textContent='文字已选中，请用系统复制命令。'}
+};
+</script>
+</html>
