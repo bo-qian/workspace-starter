@@ -4,7 +4,31 @@
 
 [**下载跨平台安装包**](https://github.com/bo-qian/workspace-starter/releases/download/v1.0.1/Workspace-Starter-1.0.1.zip) · [免安装便携版](https://github.com/bo-qian/workspace-starter/releases/download/v1.0.1/Workspace-Portable-1.0.1.zip) · [版本与校验值](https://github.com/bo-qian/workspace-starter/releases/latest) · [MIT 许可](LICENSE)
 
-## 让 AI 帮你安装
+## 直接发给 Codex
+
+在要安装的电脑上打开能联网、运行本地命令并写入目标目录的 Codex。复制下面整段发送即可，**无需提前下载或克隆仓库**。
+
+```text
+请在我的电脑上安装并初始化 Workspace Starter。
+仓库 https://github.com/bo-qian/workspace-starter
+按 README 的「在线安装流程」，自动下载最新正式版安装包，校验后解压并安装。
+默认用当前用户主目录下的 Workspace，已存在就停下询问，不覆盖。
+用中文和系统时区初始化，其他偏好留空，不导入旧资料，不创建示例项目。
+请实际执行并验收，最后告诉我安装路径、版本和下次如何继续。
+```
+
+想换位置，可以在发送前把默认路径改成一个尚不存在的目录。想立即建立自己的项目，可以再加一句「请一次问我工作方向、首个项目和完成标准，确认后再建档」。
+
+### 在线安装流程
+
+1. **取正式版。** 确认正在目标电脑上执行。通过 [GitHub Releases API](https://api.github.com/repos/bo-qian/workspace-starter/releases/latest) 查询最新正式版。只从同一发行版的附件中选择 `Workspace-Starter-<版本>.zip` 和 `SHA256SUMS.txt`，用各自的 `browser_download_url` 下载到新建的临时目录。无需 GitHub 账号、Git 或源码构建。
+2. **先校验，再安装。** 用本机工具计算外层 ZIP 的 SHA-256，与清单中同名文件的值比对。附件缺失或不匹配时停止。解压到独立临时目录，按包内 `README.txt` 核对内层 `Workspace.zip` 和启动脚本。目标已存在时先询问，不能合并或覆盖。Windows 调用 `Start-Windows.cmd`，macOS 和 Linux 运行 `sh install.sh`，显式传入目标绝对路径。其他平台可按便携方式解压已校验的内包。下载完成后离线执行，无需提权或改系统设置。
+3. **初始化空工作区。** 切换到安装目录，按 `AGENTS.md`、`00_HOME.md` 和 `03_Resources/Workspace_Guide/FIRST_RUN.md` 操作。按提示词给定的偏好写入 `.ai/memory/WORKSPACE_CONTEXT.md`，将初始化标为已配置，记录本次初始化事件。默认跳过可选问题，保留空项目和事务列表。不要查看旧资料或受限目录。
+4. **核对结果。** 检查 `.ai/system/VERSION` 与所下载版本一致，逐项核对 `.ai/system/required.txt`，回读配置、首页和当前重点。有 Python 3.9+ 时可运行 `python3 .ai/system/scripts/workspace.py check`。报告实际路径、验收结果和未完成项。遇到权限或环境限制时，说明需要的最小操作和续接方式。
+
+安装后，在 Codex 中打开生成的 `Workspace` 根目录。下次可以说「请读根协议和当前重点，接着上次的下一步继续」。
+
+## 已有安装包，让 AI 离线安装
 
 1. 下载上方**跨平台安装包**，解压外层 ZIP，保留里面的 `Workspace.zip`。GitHub 的 **Code → Download ZIP** 提供的是构建源码。
 2. 用 Codex 或能读写本地文件、运行命令的助手打开包含 `README.txt` 的文件夹。
